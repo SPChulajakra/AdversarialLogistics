@@ -11,3 +11,7 @@
 *.sln
 *.user
 *.userprefs
+.vs/
+UpgradeLog*.htm
+Assets/ML-Agents/Timers/*.json
+Assets/ML-Agents/Timers/*.json.meta
