@@ -10,7 +10,10 @@ public class BoxSpawner : MonoBehaviour
 
     [Header("Spawn Settings")]
     public Transform spawnPoint;
-
+    [Header("Experiment Settings")]
+    [Tooltip("ON: spawn rate adapts to the agent's accuracy. OFF: constant spawn rate.")]
+    public bool adversarialMode = true;
+    public float fixedSpawnInterval = 2.5f;
     // ความถี่การปล่อยกล่อง (จะโดนปรับเปลี่ยนแบบพลวัตตามความตึงเครียด)
     private float currentSpawnInterval = 3.0f;
 
@@ -24,7 +27,8 @@ public class BoxSpawner : MonoBehaviour
         while (true)
         {
             // 📊 ลอจิก AI ตัวป่วน: อ่านค่าความแม่นยำจาก ScoreManager เพื่อปรับระดับความตึงเครียด
-            AdjustDifficultyBasedOnAIAccuracy();
+            if (adversarialMode) AdjustDifficultyBasedOnAIAccuracy();
+            else currentSpawnInterval = fixedSpawnInterval;
 
             // เสกกล่องพัสดุ
             SpawnPackage();
